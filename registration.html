@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration</title>
+    <script>
+        function registerUser() {
+            const fullName = document.getElementById("fullname").value.trim();
+            const gender = document.querySelector('input[name="gender"]:checked');
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const course = document.getElementById("course").value;
+
+            // Validation
+            if (fullName === "" || !gender || email === "" || password === "" || course === "") {
+                alert("Please fill out all fields.");
+                return false;
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters.");
+                return false;
+            }
+
+            // Store user data in localStorage
+            localStorage.setItem("fullname", fullName);
+            localStorage.setItem("gender", gender.value);
+            localStorage.setItem("email", email);
+            localStorage.setItem("password", password);
+            localStorage.setItem("course", course);
+
+            alert("Registration successful! Proceed to login.");
+            return true;
+        }
+    </script>
+</head>
+<body style="background-color: #e0f7fa; font-family: Arial;">
+    <center>
+        <h2>Register</h2>
+        <form onsubmit="return registerUser();" action="login.html">
+            <label>Full Name:</label>
+            <input type="text" id="fullname"><br><br>
+
+            <label>Gender:</label>
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+            <input type="radio" name="gender" value="Other"> Other<br><br>
+
+            <label>Email:</label>
+            <input type="email" id="email"><br><br>
+
+            <label>Password:</label>
+            <input type="password" id="password"><br><br>
+
+            <label>Course:</label>
+            <select id="course">
+                <option value="">--Select Course--</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+            </select><br><br>
+
+            <input type="submit" value="Submit">
+        </form>
+    </center>
+</body>
+</html>
